@@ -27,3 +27,12 @@ GET {{baseUrl}}/autores?age=-1&limit=101
 
 ### Autores almacenados en PostgreSQL
 GET {{baseUrl}}/autores?name=Gab&page=1&limit=10
+
+### Registrar un autor
+POST {{baseUrl}}/autores
+Content-Type: application/json
+
+{
+  "name": "Gabriel",
+  "age": 17
+}

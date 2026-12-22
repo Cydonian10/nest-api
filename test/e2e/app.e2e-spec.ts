@@ -34,7 +34,11 @@ describe('Autores (e2e)', () => {
       controllers: [ResultTestController],
     })
       .overrideProvider(AutorRepository)
-      .useValue({ listar: vi.fn().mockResolvedValue([[], 0]) })
+      .useValue({
+        listar: vi.fn().mockResolvedValue([[], 0]),
+        create: vi.fn((dto) => dto),
+        save: vi.fn(async (dto) => ({ id: 1, ...dto })),
+      })
       .overrideModule(DatabaseModule)
       .useModule(MockDatabaseModule)
       .compile();
@@ -72,6 +76,49 @@ describe('Autores (e2e)', () => {
       data: [{ id: 1, name: 'Felipe', age: 20 }],
       pagination: { page: 1, limit: 1, total: 1, totalPages: 1 },
     });
+  });
+
+  it('creates an author and returns 201', async () => {
+    const save = vi.spyOn(app.get(AutorRepository), 'save');
+    const response = await app.inject({
+      method: 'POST',
+      url: '/autores',
+      payload: { name: '  Felipe  ', age: 20 },
+    });
+    expect(response.statusCode).toBe(201);
+    expect(response.json()).toEqual({
+      status: 201,
+      message: 'ok',
+      data: { id: 1, name: 'Felipe', age: 20 },
+    });
+    expect(save).toHaveBeenCalledWith({
+      name: 'Felipe',
+      age: 20,
+    });
+  });
+
+  it.each([
+    {},
+    { name: '', age: 20 },
+    { name: 'A'.repeat(201), age: 20 },
+    { name: 'Felipe', age: -1 },
+    { name: 'Felipe', age: 1.5 },
+    { name: 'Felipe', age: '20' },
+    { name: 'Felipe', age: 2147483648 },
+    { name: 'Felipe', age: 20, id: 1 },
+  ])('rejects invalid author %o before saving', async (payload) => {
+    const save = vi.spyOn(app.get(AutorRepository), 'save');
+    const response = await app.inject({
+      method: 'POST',
+      url: '/autores',
+      payload,
+    });
+    expect(response.statusCode).toBe(400);
+    expect(response.json()).toEqual({
+      status: 400,
+      message: expect.any(String),
+    });
+    expect(save).not.toHaveBeenCalled();
   });
 
   it('preserves the POST status', async () => {

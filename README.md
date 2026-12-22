@@ -46,6 +46,11 @@ $ pnpm run start:prod
 
 ## Run tests
 
+Unit tests mirror `src/` under `test/unit/`. For example, test
+`src/autores/services/autor.service.ts` in
+`test/unit/autores/services/autor.service.spec.ts`. Import source files with
+`#app/`. HTTP tests belong in `test/e2e/` with the suffix `.e2e-spec.ts`.
+
 ```bash
 # unit tests
 $ pnpm run test

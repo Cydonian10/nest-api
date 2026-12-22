@@ -3,7 +3,12 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { AppModule } from '#app/app.module.js';
 import { DatabaseModule } from '#app/database/database.module.js';
-import { Controller, Module, Post } from '@nestjs/common';
+import {
+  Controller,
+  Module,
+  Post,
+  StandardSchemaValidationPipe,
+} from '@nestjs/common';
 import { AutorRepository } from '#app/autores/repositories/autor.repository.js';
 import { AutorService } from '#app/autores/services/autor.service.js';
 import { err, ok } from '#app/common/result.js';
@@ -37,6 +42,7 @@ describe('Autores (e2e)', () => {
     app = moduleFixture.createNestApplication<NestFastifyApplication>(
       new ResultFastifyAdapter(),
     );
+    app.useGlobalPipes(new StandardSchemaValidationPipe());
     await app.init();
     await app.getHttpAdapter().getInstance().ready();
   });

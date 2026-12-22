@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { getDatabaseConfig } from './database.config.js';
+import { getDatabaseConfig } from '#app/config/database/database.config.js';
 import { buildDataSourceOptions } from '#app/database/database.options.js';
 
 describe('database configuration', () => {

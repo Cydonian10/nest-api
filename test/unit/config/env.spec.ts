@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateEnv } from './env.js';
+import { validateEnv } from '#app/config/env.js';
 
 describe('environment validation', () => {
   it('applies defaults and converts ports', () => {

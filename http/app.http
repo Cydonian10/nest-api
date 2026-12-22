@@ -1,0 +1,4 @@
+@baseUrl = http://localhost:3000
+
+### Consultar la ruta inicial
+GET {{baseUrl}}/

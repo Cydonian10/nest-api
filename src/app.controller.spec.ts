@@ -15,8 +15,11 @@ describe('AppController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+    it('returns the initial list', () => {
+      expect(appController.getHello()).toEqual([
+        { name: 'Gabriel', age: 17 },
+        { name: 'Felipe', age: 20 },
+      ]);
     });
   });
 });

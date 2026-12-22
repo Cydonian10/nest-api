@@ -130,3 +130,14 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+# Base de datos
+
+La aplicación utiliza PostgreSQL y TypeORM. Configure `DB_HOST`, `DB_PORT`,
+`DB_USERNAME`, `DB_PASSWORD` y `DB_DATABASE` en `.env`; por defecto usa
+`localhost:5432` y los valores de desarrollo de `compose.yml`. Inicie el
+servicio con `docker compose up -d`. TypeORM no sincroniza el esquema
+automáticamente; use migraciones para modificarlo.
+
+Comandos: `pnpm migration:create -- Nombre`, `pnpm migration:generate -- Nombre`,
+`pnpm migration:run`, `pnpm migration:revert` y `pnpm migration:show`.
+

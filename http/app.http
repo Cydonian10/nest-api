@@ -1,4 +1,29 @@
 @baseUrl = http://localhost:3000
 
 ### Consultar la ruta inicial
-GET {{baseUrl}}/
+GET {{baseUrl}}/autores
+
+### Consultar la segunda página
+GET {{baseUrl}}/autores?page=2&limit=1
+
+### Probar una respuesta 400
+GET {{baseUrl}}/autores?limit=0
+
+
+### Consultar la segunda página con negativo
+GET {{baseUrl}}/autores?page=2&limit=-1
+
+### Nombre parcial sin distinguir mayúsculas
+GET {{baseUrl}}/autores?name=gab
+
+### Edad exacta
+GET {{baseUrl}}/autores?age=20
+
+### Combinar filtros y paginar
+GET {{baseUrl}}/autores?name=lip&age=20&page=1&limit=1
+
+### Validación de varios campos (400)
+GET {{baseUrl}}/autores?age=-1&limit=101
+
+### Autores almacenados en PostgreSQL
+GET {{baseUrl}}/autores?name=Gab&page=1&limit=10

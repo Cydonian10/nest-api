@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import type { DataSourceOptions } from 'typeorm';
-import type { DatabaseConfig } from '../config/database/database.config.js';
+import type { DatabaseConfig } from '#app/config/database/database.config.js';
 
 export const buildDataSourceOptions = (
   config: DatabaseConfig,

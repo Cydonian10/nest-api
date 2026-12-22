@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { DataSource, Repository } from 'typeorm';
-import { Autor } from '#app/autores/entities/autor/autor.entity.js';
-import type { AutorQueryDto } from '#app/autores/schemas/autor-query.schema.js';
+
+import { Autor } from '#app/autores/entities/autor.entity.js';
+import { type AutorQueryDto } from '#app/autores/dtos/autor/autor-query.dto.js';
 
 @Injectable()
 export class AutorRepository extends Repository<Autor> {

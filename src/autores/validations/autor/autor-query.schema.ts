@@ -14,5 +14,3 @@ export const autorQuerySchema = paginationSchema.extend({
     .pipe(z.int('Edad inválida'))
     .optional(),
 });
-
-export type AutorQueryDto = z.infer<typeof autorQuerySchema>;

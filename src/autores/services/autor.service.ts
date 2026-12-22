@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ok, paginated, type Result } from '#app/common/result.js';
-import type { AutorQueryDto } from '#app/autores/schemas/autor-query.schema.js';
+import type { AutorQueryDto } from '#app/autores/dtos/autor/autor-query.dto.js';
 import { AutorRepository } from '#app/autores/repositories/autor.repository.js';
 
 @Injectable()

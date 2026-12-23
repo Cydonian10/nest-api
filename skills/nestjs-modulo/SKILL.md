@@ -1,21 +1,22 @@
 ---
 name: nestjs-modulo
-description: Crear la estructura de un módulo de dominio NestJS en este proyecto, incluyendo entidades y carpetas por responsabilidad; usar al preparar módulos nuevos o ampliar su estructura.
+description: Crear, organizar o ampliar módulos NestJS en nest-api siguiendo las convenciones de libros y autores. Usar para preparar carpetas por dominio, modelar entidades TypeORM, definir DTO y mappers, o implementar casos de uso CQRS con sus rutas y pruebas.
 ---
 
-# Módulos de dominio NestJS
+# Módulos NestJS de nest-api
 
-Revisa `src/autores`, las entidades existentes y las instrucciones del proyecto antes de generar archivos. Conserva las convenciones existentes de NestJS, TypeORM, Zod, ESM e imports `#app/*`.
+Lee `AGENTS.md`, revisa el dominio actual y ubica qué parte pidió el usuario. Las rutas de código parten de la raíz del repositorio. Lee solo las referencias necesarias. Si se pide un módulo completo, sigue el orden de abajo. Si se pide una etapa, conserva lo ya hecho y limita los cambios a esa etapa y sus dependencias.
 
-Para un nuevo dominio crea `src/<dominio>/` con su módulo Nest y las carpetas `controllers`, `dtos`, `entities`, `mappers`, `repositories`, `services` y `validations`. Conserva entidades y código existentes; usa `.gitkeep` para carpetas vacías. Registra el módulo en `AppModule` cuando corresponda.
+1. [Organizar las carpetas](references/estructura.md). Define el dominio, el recurso y la acción. Reutiliza archivos existentes y registra el módulo una sola vez.
+2. [Modelar los datos](references/persistencia.md). Identifica entidades y relaciones. Comprueba las migraciones existentes antes de generar otra.
+3. [Definir entradas y respuestas](references/contratos.md). Empieza por el esquema Zod, infiere el DTO de entrada y decide qué campos calcular en el mapper.
+4. [Implementar la operación](references/casos-de-uso.md). Conecta repositorio, comando o consulta, handler y controlador. Sigue `src/libros` para CQRS y `src/autores` para módulos que ya usan servicios.
+5. [Verificar el resultado](references/verificacion.md). Prueba el comportamiento solicitado y entrega un ejemplo cuando exista una ruta HTTP.
 
-Identifica las entidades y relaciones a partir del modelo y requisitos disponibles. No inventes campos, restricciones ni operaciones de negocio; señala las decisiones pendientes. No cambies el esquema de base de datos ni generes migraciones sin requisitos suficientes. Si se solicitan operaciones concretas, implementa controladores HTTP, validaciones y DTOs, servicios con reglas, repositorios para acceso a datos y mappers para respuestas, siguiendo el módulo de autores. Registra proveedores y dependencias necesarios y agrega pruebas enfocadas en el comportamiento modificado.
+Explica en español qué se creó, cómo probarlo y qué quedó pendiente. Distingue lo comprobado con dobles de prueba de lo ejecutado en PostgreSQL.
 
+## Ejemplos de alcance
 
-## DTO y fechas calculadas
-
-Cuando el dominio requiera fechas, incorpora el campo a la entidad, al DTO de entrada, a su validación Zod y al DTO de respuesta según corresponda. Para fechas de calendario sin hora, usa `date` en PostgreSQL y cadenas ISO `YYYY-MM-DD`; valida con `z.iso.date()`. Comprueba si el esquema de la base de datos necesita una migración y comunica si queda pendiente.
-
-Los valores derivados solicitados, como los años de publicación, pertenecen al DTO de respuesta y se calculan en el mapper; no los persistas como columnas independientes. Para calcular años completos reutiliza `DateAdapter.fullYearsSince` de `src/common/dates/date.adapter.ts`, basado en date-fns. Usa la fecha UTC actual por defecto; el resultado es negativo para fechas futuras suficientemente lejanas y un 29 de febrero cumple años el 1 de marzo en años no bisiestos. Si el dominio exige otra zona horaria o regla, especifícala y adapta el cálculo. Evita instalar otra librería o duplicar esta lógica. Prueba fechas alrededor del aniversario y casos límite relevantes.
-
-Comprueba la compilación y las pruebas pertinentes. Comunica qué estructura se creó y qué detalles del dominio quedan por definir.
+- «Prepara las carpetas de editoriales» → crea la estructura y registra el módulo. Deja las operaciones para cuando estén definidas.
+- «Agrega crear editorial con CQRS» → usa `src/editoriales/use-cases/editoriales/crear-editorial/` y conecta la operación con el contrato solicitado.
+- «Agrega la antigüedad al DTO de libro» → revisa el mapper y el adaptador de fechas. Si ya existe la fecha base, basta con calcular la salida y probarla.

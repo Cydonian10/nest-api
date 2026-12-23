@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { AutorLibro } from '#app/libros/entities/autor-libro.entity.js';
+import { Column, Entity, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
 
 @Entity('autores')
 export class Autor {
@@ -10,4 +11,7 @@ export class Autor {
 
   @Column({ type: 'integer' })
   age: number;
+
+  @OneToMany(() => AutorLibro, (autorLibro) => autorLibro.autor)
+  autorLibros: AutorLibro[];
 }

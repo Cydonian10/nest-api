@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { AutorRepository } from '#app/autores/repositories/autor.repository.js';
 import { AutorService } from '#app/autores/services/autor.service.js';
+import { LibroRepository } from '#app/libros/repositories/libro.repository.js';
 import { err, ok } from '#app/common/result.js';
 import { ResultFastifyAdapter } from '#app/common/result-fastify.adapter.js';
 
@@ -25,7 +26,7 @@ class ResultTestController {
 @Module({})
 class MockDatabaseModule {}
 
-describe('Autores (e2e)', () => {
+describe('API (e2e)', () => {
   let app: NestFastifyApplication;
 
   beforeEach(async () => {
@@ -39,6 +40,11 @@ describe('Autores (e2e)', () => {
         create: vi.fn((dto) => dto),
         save: vi.fn(async (dto) => ({ id: 1, ...dto })),
       })
+      .overrideProvider(LibroRepository)
+      .useValue({
+        create: vi.fn((dto) => dto),
+        save: vi.fn(async (dto) => ({ id: 7, ...dto })),
+      })
       .overrideModule(DatabaseModule)
       .useModule(MockDatabaseModule)
       .compile();
@@ -49,6 +55,33 @@ describe('Autores (e2e)', () => {
     app.useGlobalPipes(new StandardSchemaValidationPipe());
     await app.init();
     await app.getHttpAdapter().getInstance().ready();
+  });
+
+  it('crea un libro por CQRS y devuelve sus años de publicación', async () => {
+    const fechaPublicacion = '2000-01-01';
+    const response = await app.inject({
+      method: 'POST',
+      url: '/libros',
+      payload: { titulo: '  Libro  ', fechaPublicacion },
+    });
+    expect(response.statusCode).toBe(201);
+    expect(response.json().data).toEqual({
+      id: 7,
+      titulo: 'Libro',
+      fechaPublicacion,
+      aniosPublicacion: new Date().getUTCFullYear() - 2000,
+    });
+  });
+
+  it('rechaza una fecha inexistente antes de guardar', async () => {
+    const guardar = vi.spyOn(app.get(LibroRepository), 'save');
+    const response = await app.inject({
+      method: 'POST',
+      url: '/libros',
+      payload: { titulo: 'Libro', fechaPublicacion: '2025-02-29' },
+    });
+    expect(response.statusCode).toBe(400);
+    expect(guardar).not.toHaveBeenCalled();
   });
 
   it('/ (GET)', async () => {

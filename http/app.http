@@ -36,3 +36,12 @@ Content-Type: application/json
   "name": "Gabriel",
   "age": 17
 }
+
+### Registrar un libro
+POST {{baseUrl}}/libros
+Content-Type: application/json
+
+{
+  "titulo": "Cien años de soledad",
+  "fechaPublicacion": "1967-05-30"
+}

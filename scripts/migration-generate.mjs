@@ -1,10 +1,14 @@
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
-const name = process.argv[2];
+const args = process.argv.slice(2);
+if (args[0] === '--') args.shift();
+const [name] = args;
 
-if (!name || /[\\/]/.test(name)) {
-  console.error('Uso: npm run migration:generate -- <NombreMigracion>');
+if (args.length !== 1 || !/^[A-Za-z][A-Za-z0-9]*$/.test(name ?? '')) {
+  console.error(
+    'Uso: pnpm run migration:generate NombreMigracion (solo letras y números, comenzando con una letra)',
+  );
   process.exit(1);
 }
 

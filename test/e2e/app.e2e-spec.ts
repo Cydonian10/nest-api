@@ -73,7 +73,7 @@ describe('Autores (e2e)', () => {
     expect(response.json()).toEqual({
       message: 'ok',
       status: 200,
-      data: [{ id: 1, name: 'Felipe', age: 20 }],
+      data: [{ id: 1, name: 'Felipe' }],
       pagination: { page: 1, limit: 1, total: 1, totalPages: 1 },
     });
   });
@@ -89,7 +89,7 @@ describe('Autores (e2e)', () => {
     expect(response.json()).toEqual({
       status: 201,
       message: 'ok',
-      data: { id: 1, name: 'Felipe', age: 20 },
+      data: { id: 1, name: 'Felipe' },
     });
     expect(save).toHaveBeenCalledWith({
       name: 'Felipe',

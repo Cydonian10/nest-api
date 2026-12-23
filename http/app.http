@@ -4,7 +4,7 @@
 GET {{baseUrl}}/autores
 
 ### Consultar la segunda página
-GET {{baseUrl}}/autores?page=2&limit=1
+GET {{baseUrl}}/autores?page=1&limit=1
 
 ### Probar una respuesta 400
 GET {{baseUrl}}/autores?limit=0

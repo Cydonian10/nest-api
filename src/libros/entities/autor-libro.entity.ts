@@ -1,4 +1,7 @@
-import { Entity } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('autor-libros')
-export class AutorLibro {}
+export class AutorLibro {
+  @PrimaryGeneratedColumn()
+  id: number;
+}
